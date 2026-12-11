@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Colmenita</string>
+    <string name="title_activity_main">Colmenita</string>
+    <string name="package_name">cl.colmenita.idle</string>
+    <string name="custom_url_scheme">cl.colmenita.idle</string>
+</resources>

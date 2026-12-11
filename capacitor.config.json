@@ -1,0 +1,6 @@
+{
+  "appId": "cl.colmenita.idle",
+  "appName": "Colmenita",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ffe8a3" }
+}
