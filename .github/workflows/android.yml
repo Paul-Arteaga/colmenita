@@ -6,7 +6,10 @@
 name: Compilar Android
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,3 +39,15 @@ jobs:
         with:
           name: colmenita-apk
           path: android/app/build/outputs/apk/debug/*.apk
+      - name: Guardar compilados en la rama "compilados"
+        run: |
+          mkdir -p /tmp/out
+          cp android/app/build/outputs/bundle/release/*.aab /tmp/out/colmenita-sin-firmar.aab
+          cp android/app/build/outputs/apk/debug/*.apk /tmp/out/colmenita-prueba.apk
+          cd /tmp/out
+          git init -q -b compilados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Compilado de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compilados
